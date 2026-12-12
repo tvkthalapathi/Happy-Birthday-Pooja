@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy 20th Birthday Pooja | Noir Edition</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Poppins:wght@300;400;500;600&family=Great+Vibes&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070707;
+      --surface: #121212;
+      --surface-2: #1c1c1c;
+      --white: #ffffff;
+      --silver: #d4d4d4;
+      --muted: #8a8a8a;
+      --gold: #ffd700;
+      --border: rgba(255, 255, 255, 0.16);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Poppins', sans-serif;
+      user-select: none;
+    }
+
+    /* Animated Ambient Noir + Celebration Background */
+    #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(circle at 50% 25%, #1d1d1d 0%, #050505 85%);
+    }
+
+    .sparkle-particle {
+      position: absolute;
+      pointer-events: none;
+      animation: floatCelebration linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatCelebration {
+      0% { transform: translateY(105vh) rotate(0deg) scale(0.5); opacity: 0; }
+      20% { opacity: 0.85; }
+      80% { opacity: 0.85; }
+      100% { transform: translateY(-10vh) rotate(360deg) scale(1.1); opacity: 0; }
+    }
+
+    /* Mobile App Shell */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      z-index: 10;
+      border-left: 1px solid rgba(255,255,255,0.06);
+      border-right: 1px solid rgba(255,255,255,0.06);
+    }
+
+    /* Minimal Top Bar (NO Page Numbers) */
+    .top-hud {
+      padding: 12px 16px 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 50;
+    }
+
+    .brand-tag {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      color: var(--silver);
+      opacity: 0.85;
+    }
+
+    .music-btn {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.74rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    /* Pages Viewport */
+    .pages-viewport {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .page {
+      position: absolute;
+      inset: 0;
+      padding: 6px 16px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.96) translateY(15px);
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+
+    .page.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1) translateY(0);
+    }
+
+    .kicker {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .title-serif {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .hero-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4.3rem;
+      line-height: 1;
+      margin: 6px 0 12px;
+      text-shadow: 0 0 28px rgba(255,255,255,0.45);
+    }
+
+    .twenty-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,215,0,0.5);
+      background: rgba(255,215,0,0.08);
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    /* Glass Noir Text Card */
+    .noir-card {
+      background: linear-gradient(155deg, rgba(26,26,26,0.92), rgba(11,11,11,0.96));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 16px;
+      width: 100%;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.85);
+      position: relative;
+    }
+
+    .wish-text {
+      font-size: 0.86rem;
+      line-height: 1.72;
+      color: #efefef;
+      font-weight: 300;
+    }
+
+    .wish-text strong {
+      color: #fff;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(255,255,255,0.45);
+    }
+
+    .action-check-btn {
+      margin-top: 14px;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 9px 20px;
+      border-radius: 25px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .action-check-btn.completed {
+      background: #ffffff;
+      color: #000000;
+      font-weight: 600;
+      box-shadow: 0 0 18px rgba(255,255,255,0.4);
+    }
+
+    .btn-main {
+      margin-top: 18px;
+      background: var(--white);
+      color: #000;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 30px;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(255,255,255,0.35);
+    }
+
+    /* =========================================
+       FULL COLOR SNAP FILTER PHOTO FRAMES
+       ========================================= */
+    .snap-frame-card {
+      width: 100%;
+      max-width: 330px;
+      background: linear-gradient(145deg, #161616, #0a0a0a);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 12px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .snap-photo-box {
+      position: relative;
+      width: 100%;
+      height: 315px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255,255,255,0.28);
+      background: #111;
+    }
+
+    /* ALL IMAGES STAY IN FULL COLOR BY DEFAULT */
+    .snap-photo-box img, .deck-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter 0.45s ease, transform 0.45s ease;
+    }
+
+    /* Snapchat Style Live Color Filters */
+    .filter-original img { filter: contrast(103%) saturate(105%); }
+    .filter-warm img { filter: sepia(22%) saturate(135%) brightness(105%) contrast(105%); }
+    .filter-vintage img { filter: contrast(115%) brightness(98%) saturate(85%) hue-rotate(-8deg); }
+    .filter-vivid img { filter: saturate(145%) contrast(110%) brightness(104%); }
+    .filter-dreamy img { filter: brightness(108%) contrast(96%) saturate(120%); }
+
+    /* Snap Overlay Stickers inside Photo Frame */
+    .snap-overlay-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      font-size: 0.68rem;
+      padding: 4px 10px;
+      border-radius: 15px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .snap-corner-deco {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      font-size: 1.25rem;
+      z-index: 4;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.8));
+    }
+
+    /* Snap Lens Carousel Pills */
+    .snap-lenses {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .lens-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
+      color: var(--silver);
+      padding: 6px 11px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .lens-btn.active-lens {
+      background: #fff;
+      color: #000;
+      font-weight: 600;
+      box-shadow: 0 0 15px rgba(255,255,255,0.45);
+      transform: scale(1.05);
+    }
+
+    /* 3-Card Full Color Stack (Page 6) */
+    .stack-wrapper {
+      position: relative;
+      width: 260px;
+      height: 315px;
+      margin: 4px auto 12px;
+    }
+
+    .deck-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.9);
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      background: #111;
+    }
+
+    .deck-card.pos-0 { z-index: 3; transform: translateX(0) rotate(0deg) scale(1); }
+    .deck-card.pos-1 { z-index: 2; transform: translateX(20px) rotate(5deg) scale(0.93); opacity: 0.8; }
+    .deck-card.pos-2 { z-index: 1; transform: translateX(-20px) rotate(-5deg) scale(0.93); opacity: 0.8; }
+
+    /* =========================================
+       20 YEARS SPECIAL: 20 GOLDEN STARS CONSTELLATION (NO BALLOONS!)
+       ========================================= */
+    .stars-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 9px;
+      width: 100%;
+      max-width: 340px;
+      margin: 10px 0;
+    }
+
+    .star-node {
+      aspect-ratio: 1;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .star-node .s-icon {
+      font-size: 1.15rem;
+      filter: grayscale(100%) opacity(0.55);
+      transition: 0.3s;
+    }
+
+    .star-node .s-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .star-node.lit {
+      background: linear-gradient(145deg, #262210, #141414);
+      border-color: var(--gold);
+      box-shadow: 0 0 16px rgba(255, 215, 0, 0.35);
+      transform: scale(1.06);
+    }
+
+    .star-node.lit .s-icon {
+      filter: grayscale(0%) opacity(1);
+      transform: scale(1.15);
+    }
+
+    .star-node.lit .s-num {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .star-reveal-box {
+      min-height: 52px;
+      width: 100%;
+      max-width: 340px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    /* =========================================
+       CAKE & CANDLE (PAGE 9)
+       ========================================= */
+    .cake-container {
+      position: relative;
+      width: 230px;
+      height: 205px;
+      margin: 15px auto 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      cursor: pointer;
+    }
+
+    .candle {
+      width: 14px;
+      height: 50px;
+      background: repeating-linear-gradient(45deg, #fff, #fff 6px, #333 6px, #333 12px);
+      border-radius: 4px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .flame {
+      width: 18px;
+      height: 26px;
+      background: radial-gradient(circle, #ffffff 20%, #ffd700 75%, transparent 100%);
+      border-radius: 50% 50% 20% 20%;
+      position: absolute;
+      top: -28px;
+      left: -2px;
+      box-shadow: 0 0 20px #fff, 0 0 35px #ffd700;
+      animation: flicker 0.15s infinite alternate;
+      transition: 0.35s;
+    }
+    .flame.out { opacity: 0; transform: scale(0); }
+
+    @keyframes flicker {
+      from { transform: scale(1) rotate(-2deg); }
+      to { transform: scale(1.08) rotate(2deg); }
+    }
+
+    .cake-top {
+      width: 150px;
+      height: 46px;
+      background: linear-gradient(to right, #e0e0e0, #ffffff, #cccccc);
+      border-radius: 12px 12px 0 0;
+      border-bottom: 4px solid #222;
+      transition: transform 0.6s ease;
+    }
+
+    .cake-bottom {
+      width: 200px;
+      height: 60px;
+      background: linear-gradient(to right, #1f1f1f, #383838, #1a1a1a);
+      border: 1.5px solid #fff;
+      border-radius: 12px 12px 6px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      transition: transform 0.6s ease;
+    }
+
+    .cake-plate {
+      width: 235px;
+      height: 9px;
+      background: #888;
+      border-radius: 50%;
+      margin-top: 4px;
+    }
+
+    .cake-cut .cake-top { transform: translateX(-16px) rotate(-3deg); }
+    .cake-cut .cake-bottom { transform: translateX(14px); }
+
+    /* =========================================
+       CERTIFICATES (PAGES 10, 11, 12)
+       ========================================= */
+    .certificate {
+      background: #fafafa;
+      color: #0d0d0d;
+      width: 100%;
+      padding: 16px 14px;
+      border: 6px double #111;
+      outline: 1.5px solid #fff;
+      outline-offset: 3px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.9);
+      text-align: center;
+    }
+
+    .cert-sub {
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 4px;
+    }
+
+    .cert-header {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 1.5px;
+      border-bottom: 1.5px solid #111;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+
+    .cert-recipient {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.25rem;
+      color: #000;
+      margin: 2px 0;
+      border-bottom: 1px solid #999;
+      display: inline-block;
+      padding: 0 22px;
+    }
+
+    .cert-body {
+      font-size: 0.75rem;
+      line-height: 1.52;
+      color: #222;
+      margin: 7px 0 11px;
+    }
+
+    .cert-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-top: 7px;
+      border-top: 1px dashed #aaa;
+      font-size: 0.66rem;
+    }
+
+    .sig-font {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.45rem;
+      color: #000;
+      line-height: 1;
+    }
+
+    .seal {
+      width: 46px;
+      height: 46px;
+      border: 1.5px dashed #111;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.48rem;
+      font-weight: 700;
+      transform: rotate(-12deg);
+      background: #eee;
+    }
+
+    .download-cert-btn {
+      margin-top: 10px;
+      background: #ffffff;
+      color: #000000;
+      border: none;
+      padding: 9px 20px;
+      border-radius: 25px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 0 18px rgba(255,255,255,0.28);
+      transition: transform 0.2s;
+    }
+    .download-cert-btn:active { transform: scale(0.95); }
+
+    /* Bottom Mobile Navigation Dock (Gated Progression) */
+    .bottom-dock {
+      padding: 8px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(to top, rgba(0,0,0,0.96), transparent);
+      z-index: 50;
+    }
+
+    .lock-status-msg {
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.4px;
+      text-align: center;
+    }
+
+    .dock-buttons-row {
+      display: flex;
+      width: 100%;
+      gap: 12px;
+    }
+
+    .dock-btn {
+      flex: 1;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 11px 0;
+      border-radius: 25px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .dock-btn.primary-next {
+      background: var(--white);
+      color: #000;
+      font-weight: 600;
+      box-shadow: 0 0 16px rgba(255,255,255,0.25);
+    }
+
+    .dock-btn:disabled {
+      opacity: 0.25;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .floating-emoji {
+      position: fixed;
+      font-size: 1.5rem;
+      pointer-events: none;
+      z-index: 300;
+      animation: emojiRise 1.3s ease-out forwards;
+    }
+
+    @keyframes emojiRise {
+      0% { transform: translateY(0) scale(0.6); opacity: 1; }
+      100% { transform: translateY(-150px) scale(1.3); opacity: 0; }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 200;
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bg-music" loop preload="auto">
+    <source src="song.mpeg" type="audio/mpeg">
+  </audio>
+
+  <canvas id="confetti-canvas"></canvas>
+  <div id="particles"></div>
+
+  <div class="app-shell" id="swipe-area">
+    
+    <!-- Clean Top Header (NO Page Numbers) -->
+    <div class="top-hud">
+      <div class="brand-tag">POOJA • XX EDITION</div>
+      <button class="music-btn" onclick="toggleMusic()">
+        <span id="music-icon">🔇</span>
+        <span id="music-label">Play Music</span>
+      </button>
+    </div>
+
+    <!-- Pages -->
+    <div class="pages-viewport">
+
+      <!-- PAGE 1: COVER -->
+      <section class="page active" id="page-1">
+        <div class="twenty-badge">✨ CHAPTER 20 UNLOCKED ✨</div>
+        <h1 class="title-serif" style="font-size: 1.35rem;">Happy 20th Birthday</h1>
+        <div class="hero-name">Pooja</div>
+        <p style="color: var(--silver); font-size: 0.85rem; text-align: center; line-height: 1.6; max-width: 310px;">
+          Oru chinna kolantha maari pure-aana manasu konda en irreplaceable friend-ukkaaga oru chinna surprise.
+        </p>
+        <button class="btn-main" onclick="startExperience()">Open Your Gift ✨</button>
+      </section>
+
+      <!-- PAGE 2: WISH PART 1 -->
+      <section class="page" id="page-2">
+        <div class="kicker">Part I • Unexpected Bond</div>
+        <div class="noir-card">
+          <p class="wish-text">
+            <strong>Happy Birthday Pooja! 🎉🎂✨</strong><br><br>
+            Unakku enoda manasaara piranthanaal vaazhthukkal! Intha naal un life-la romba special-ana naal, unna maariye azhagaavum, santhoshamaavum irukkanum nu naan manasaara vendikkiren. Unna pathi nenaikkum pothe oru chinna sirippu thana vandhurum.<br><br>
+            Unakku theriyuma, namma friendship start aana vidham romba unexpected. Nee enakku direct-a friend aagala, <strong>Akshara moolama thaan introduce aana</strong>. Aana ippo namma evalo close friends aagittom nu paakkum pothu enakke romba aacharyamaavum, athukku mela romba santhoshamaavum irukku. Sila peroda kooda varushakkanakka pazhaginaalum varatha oru comfort-um bond-um, un kooda pesum pothu romba seekirame vanthuruchu.
+          </p>
+        </div>
+        <button class="action-check-btn" id="btn-step-2" onclick="completeStep(2, this)">Read & Continue 🤍</button>
+      </section>
+
+      <!-- PAGE 3: PHOTO 1 WITH SNAP FILTER LENSES (FULL COLOR) -->
+      <section class="page" id="page-3">
+        <div class="snap-frame-card">
+          <div class="snap-photo-box filter-original" id="snap-box-1">
+            <div class="snap-overlay-badge" id="badge-1">✨ Original Snap</div>
+            <div class="snap-corner-deco" id="deco-1">🎂✨</div>
+            <img src="photo1.jpeg" alt="Pooja 1" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80'">
+          </div>
+          <div class="snap-lenses">
+            <button class="lens-btn active-lens" onclick="applySnapFilter('snap-box-1', 'badge-1', 'deco-1', 'filter-original', '✨ Original Snap', '🎂✨', this, 3)">✨ Original</button>
+            <button class="lens-btn" onclick="applySnapFilter('snap-box-1', 'badge-1', 'deco-1', 'filter-warm', '🌸 Golden Glow', '👑🌟', this, 3)">🌸 Glow</button>
+            <button class="lens-btn" onclick="applySnapFilter('snap-box-1', 'badge-1', 'deco-1', 'filter-vivid', '🎉 Party Pop', '🥳🎊', this, 3)">🎉 Party</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 4: WISH PART 2 -->
+      <section class="page" id="page-4">
+        <div class="kicker">Part II • Pure Soul</div>
+        <div class="noir-card">
+          <p class="wish-text">
+            Un kitta enakku romba pudicha vishayame unoda intha <strong>pure-ana character</strong> thaan. Ulagathula enna nadakkuthu, yaar enna nenaippanga, enna solluvanga nu ethaiyum pathi konjam kooda kavalai padama, unakku pudicha maari eppovum jolly-a, <strong>oru chinna kolantha maari romba cute-a, carefree-a iruppa</strong>.<br><br>
+            Intha ulagathula ellarum mask pottukittu nadikkira kaalathula, nee entha oru nadippum illama, oru kolantha maari pure-a irukkurathu thaan unoda periya azhagu. Athukku mela, nee oru nalla ponnu, romba thangamana manasu ullava. Yaarukku enna prachana vanthaalum, oru chinna kavalai nu sonnaalum udane romba supportive-a pesi, avangalukku oru nambikkaiyaiyum positive energy-aiyum kuduthu, antha mood-aiye maathiruva.
+          </p>
+        </div>
+        <button class="action-check-btn" id="btn-step-4" onclick="completeStep(4, this)">So True ✨</button>
+      </section>
+
+      <!-- PAGE 5: PHOTO 2 WITH SNAP FILTER LENSES (FULL COLOR) -->
+      <section class="page" id="page-5">
+        <div class="snap-frame-card">
+          <div class="snap-photo-box filter-original" id="snap-box-2">
+            <div class="snap-overlay-badge" id="badge-2">👑 Birthday Queen</div>
+            <div class="snap-corner-deco" id="deco-2">👑🤍</div>
+            <img src="photo2.jpeg" alt="Pooja 2" onerror="this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80'">
+          </div>
+          <div class="snap-lenses">
+            <button class="lens-btn active-lens" onclick="applySnapFilter('snap-box-2', 'badge-2', 'deco-2', 'filter-original', '👑 Birthday Queen', '👑🤍', this, 5)">👑 Queen</button>
+            <button class="lens-btn" onclick="applySnapFilter('snap-box-2', 'badge-2', 'deco-2', 'filter-dreamy', '🦋 Angelic Vibe', '🦋✨', this, 5)">🦋 Dreamy</button>
+            <button class="lens-btn" onclick="applySnapFilter('snap-box-2', 'badge-2', 'deco-2', 'filter-vintage', '🎞️ Retro Chic', '📸💫', this, 5)">🎞️ Retro</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 6: PHOTOS 3, 4, 5 FULL COLOR STACK + SNAP LENSES -->
+      <section class="page" id="page-6">
+        <div class="stack-wrapper" id="card-stack">
+          <div class="deck-card pos-0 filter-original" id="dcard-0">
+            <div class="snap-corner-deco">✨🎂</div>
+            <img src="photo3.jpeg" alt="Pooja 3" onerror="this.src='https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80'">
+          </div>
+          <div class="deck-card pos-1 filter-warm" id="dcard-1">
+            <div class="snap-corner-deco">🥳🌟</div>
+            <img src="photo4.jpeg" alt="Pooja 4" onerror="this.src='https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80'">
+          </div>
+          <div class="deck-card pos-2 filter-vivid" id="dcard-2">
+            <div class="snap-corner-deco">🤍👑</div>
+            <img src="photo5.jpeg" alt="Pooja 5" onerror="this.src='https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=600&q=80'">
+          </div>
+        </div>
+
+        <div class="snap-lenses">
+          <button class="lens-btn active-lens" onclick="switchFullColorCard(0, this)">✨ Snap 01</button>
+          <button class="lens-btn" onclick="switchFullColorCard(1, this)">🌸 Snap 02</button>
+          <button class="lens-btn" onclick="switchFullColorCard(2, this)">🎉 Snap 03</button>
+        </div>
+      </section>
+
+      <!-- PAGE 7: 20 YEARS SPECIAL — 20 GOLDEN STARS CONSTELLATION (NO BALLOONS!) -->
+      <section class="page" id="page-7">
+        <div class="twenty-badge">🌟 20 YEARS • 20 STARS 🌟</div>
+        <h2 class="title-serif" style="font-size: 1rem;">Light All 20 Birthday Stars</h2>
+        
+        <div class="stars-grid" id="stars-grid"></div>
+
+        <div class="star-reveal-box" id="star-message">
+          Tap each star (1 to 20) to unlock 20 wishes for your 20th year! ✨
+        </div>
+      </section>
+
+      <!-- PAGE 8: WISH PART 3 + PHOTO 6 WITH CELEBRATION SNAP FILTER -->
+      <section class="page" id="page-8">
+        <div class="noir-card" style="padding: 15px 15px; margin-bottom: 10px;">
+          <p class="wish-text" style="font-size: 0.81rem; line-height: 1.62;">
+            En life-la nee <strong>yaaralayume replace panna mudiyatha oru priceless gem</strong>. Unna maari oru true, caring, and pure soul kidaichathukku naan eppovume kadavulukku nandri solluven.<br><br>
+            Epdi nee ellarukkum supportive-a irukkiyo, athe maari un life-la entha oru situation vanthaalum, <strong>naan eppovume unakku oru periya support-a un pakkathula iruppen</strong>. Un manasula enna irunthaalum thayangama enkitta share pannu—un kooda pesavum, un kavalaiyai ketkavum naan eppovume iruppen.
+          </p>
+        </div>
+
+        <div class="snap-frame-card" style="padding: 8px; max-width: 260px;">
+          <div class="snap-photo-box filter-original" id="snap-box-6" style="height: 185px;">
+            <div class="snap-overlay-badge" id="badge-6">💎 Priceless Gem</div>
+            <div class="snap-corner-deco" id="deco-6">✨🤍</div>
+            <img src="photo6.jpeg" alt="Pooja 6" onerror="this.src='https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?auto=format&fit=crop&w=600&q=80'">
+          </div>
+          <div class="snap-lenses" style="margin-top: 8px;">
+            <button class="lens-btn active-lens" onclick="applySnapFilter('snap-box-6', 'badge-6', 'deco-6', 'filter-original', '💎 Priceless Gem', '✨🤍', this, 8)">💎 Gem</button>
+            <button class="lens-btn" onclick="applySnapFilter('snap-box-6', 'badge-6', 'deco-6', 'filter-warm', '🌟 Forever Shine', '🌟🥳', this, 8)">🌟 Shine</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 9: CANDLE BLOW & CAKE CUTTING -->
+      <section class="page" id="page-9">
+        <div class="kicker">20th Birthday Celebration</div>
+        <h2 class="title-serif" id="cake-status" style="font-size: 1.05rem;">Tap Candle To Blow It Out</h2>
+        
+        <div class="cake-container" id="cake-box" onclick="handleCakeAction()">
+          <div class="candle">
+            <div class="flame" id="candle-flame"></div>
+          </div>
+          <div class="cake-top"></div>
+          <div class="cake-bottom">POOJA • 20</div>
+          <div class="cake-plate"></div>
+        </div>
+
+        <p id="cake-subtext" style="color: var(--silver); font-size: 0.8rem; margin-top: 12px; text-align: center; max-width: 280px;">
+          Close your eyes, make a wish for your 20s, and tap the candle flame!
+        </p>
+      </section>
+
+      <!-- PAGE 10: CERTIFICATE 1 - HAPPY BIRTHDAY -->
+      <section class="page" id="page-10">
+        <div class="certificate">
+          <div class="cert-sub">Official Royal Proclamation</div>
+          <div class="cert-header">CERTIFICATE OF 20TH BIRTHDAY EXCELLENCE</div>
+          <p style="font-size: 0.72rem; color: #333;">Proudly presented to</p>
+          <div class="cert-recipient">Pooja</div>
+          <p class="cert-body">
+            In recognition of turning 20 and spreading pure childlike joy, unfiltered happiness, and golden-hearted kindness. Awarded for being the sweetest, most carefree soul who makes every moment brighter.
+          </p>
+          <div class="cert-footer">
+            <div>
+              <div style="font-weight: 700;">Dec 12, 2026</div>
+              <div style="font-size: 0.58rem; color: #555;">DATE</div>
+            </div>
+            <div class="seal">OFFICIAL<br>20TH VIP<br>SEAL</div>
+            <div>
+              <div class="sig-font">Dhoni</div>
+              <div style="font-size: 0.58rem; color: #555;">SIGNED BY DHONI</div>
+            </div>
+          </div>
+        </div>
+        <button class="download-cert-btn" onclick="downloadCertificate(1)">⬇️ Download Birthday Certificate</button>
+      </section>
+
+      <!-- PAGE 11: CERTIFICATE 2 - AKSHARA & POOJA PRANK CERTIFICATE -->
+      <section class="page" id="page-11">
+        <div class="certificate">
+          <div class="cert-sub">Department of Mischief & Chaos</div>
+          <div class="cert-header">CERTIFIED PRANK MASTER LICENSE</div>
+          <p style="font-size: 0.72rem; color: #333;">Jointly awarded to</p>
+          <div class="cert-recipient">Pooja</div>
+          <p class="cert-body">
+            For successfully teaming up with <strong>Akshara</strong> as an unstoppable Partner-in-Crime! Recognized for world-class prank execution, innocent face acting after creating chaos, and 100% carefree kolantha-thanam behavior.
+          </p>
+          <div class="cert-footer">
+            <div>
+              <div style="font-weight: 700; font-size: 0.72rem;">Akshara</div>
+              <div style="font-size: 0.58rem; color: #555;">PARTNER IN CRIME</div>
+            </div>
+            <div class="seal">PRANK<br>SQUAD<br>APPROVED</div>
+            <div>
+              <div class="sig-font">Dhoni</div>
+              <div style="font-size: 0.58rem; color: #555;">WITNESSED BY DHONI</div>
+            </div>
+          </div>
+        </div>
+        <button class="download-cert-btn" onclick="downloadCertificate(2)">⬇️ Download Prank License</button>
+      </section>
+
+      <!-- PAGE 12: CERTIFICATE 3 - LIFETIME FRIENDSHIP AGREEMENT + FINAL WISH -->
+      <section class="page" id="page-12">
+        <div class="certificate" style="margin-bottom: 8px; padding: 13px 12px;">
+          <div class="cert-sub">Non-Negotiable Legal Bond</div>
+          <div class="cert-header" style="font-size: 0.86rem;">LIFETIME FRIENDSHIP GUARANTEE AGREEMENT</div>
+          <p class="cert-body" style="font-size: 0.71rem; margin: 5px 0 7px;">
+            I, <strong>Pooja</strong>, hereby agree to remain <strong>Dhoni's</strong> best friend for a <strong>LIFETIME (No Expiry, No Cancellation, No Replacement)</strong>. Under this bond, Pooja must share everything without hesitation, stay forever jolly like a kid, and accept Dhoni's unlimited support in every situation!
+          </p>
+          <div class="cert-footer" style="padding-top: 5px;">
+            <div>
+              <div class="sig-font">Pooja</div>
+              <div style="font-size: 0.54rem; color: #555;">SIGNED BY POOJA</div>
+            </div>
+            <div class="seal">100%<br>LIFETIME<br>LOCKED</div>
+            <div>
+              <div class="sig-font">Dhoni</div>
+              <div style="font-size: 0.54rem; color: #555;">SIGNED BY DHONI</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="download-cert-btn" style="margin-top: 2px; margin-bottom: 8px;" onclick="downloadCertificate(3)">⬇️ Download Lifetime Agreement</button>
+
+        <div class="noir-card" style="padding: 11px 14px;">
+          <p class="wish-text" style="font-size: 0.75rem; line-height: 1.5;">
+            Unoda intha nalla manasukku nee nenaikkira ellaame kandippa nadakkum, un kanavugal ellaame seekirame niraiverum. Eppovum ipdiye sirichikitte, jolly-a, chinna kolantha maari happy-a iru—un sirippu eppovum kuraiyave koodathu. <strong>Once again, Happy 20th Birthday to an irreplaceable gem! Stay blessed & keep shining always! 💖🥳🌟</strong>
+          </p>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Bottom Navigation Dock (Strict Step Completion) -->
+    <div class="bottom-dock" id="bottom-dock" style="display: none;">
+      <div class="lock-status-msg" id="lock-hint">Complete this page to unlock Next</div>
+      <div class="dock-buttons-row">
+        <button class="dock-btn" id="prev-btn" onclick="changePage(-1)">← Back</button>
+        <button class="dock-btn primary-next" id="next-btn" onclick="changePage(1)" disabled>Next →</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let currentPage = 1;
+    const totalPages = 12;
+    const music = document.getElementById('bg-music');
+    let isPlaying = false;
+    let cakeStep = 0;
+    let litStarsCount = 0;
+
+    // Track which pages have been completed
+    const pageCompleted = {
+      1: false,
+      2: false,
+      3: false,
+      4: false,
+      5: false,
+      6: false,
+      7: false,
+      8: false,
+      9: false,
+      10: false,
+      11: false,
+      12: true
+    };
+
+    const lockMessages = {
+      2: "Tap 'Read & Continue 🤍' below to unlock next page",
+      3: "Try a Snap Filter on Pooja's photo to continue ✨",
+      4: "Tap 'So True ✨' to unlock next page",
+      5: "Try a Snap Lens filter on this photo to continue 👑",
+      6: "Switch through all 3 Snap cards to continue 🎉",
+      7: "Light up all 20 Birthday Stars to unlock next page 🌟",
+      8: "Tap a Snap Filter below the photo to continue 💎",
+      9: "First blow the candle, then cut the cake! 🎂",
+      10: "Download your Birthday Certificate to unlock next page ⬇️",
+      11: "Download your Prank License to unlock final page ⬇️",
+      12: "Happy 20th Birthday Pooja! 🎉✨"
+    };
+
+    // Floating Birthday Celebration Animation Particles
+    const particleContainer = document.getElementById('particles');
+    const celebrationIcons = ['✨', '⭐', '🎊', '🤍', '💫', '🎂'];
+    for (let i = 0; i < 24; i++) {
+      const el = document.createElement('div');
+      el.className = 'sparkle-particle';
+      el.textContent = celebrationIcons[i % celebrationIcons.length];
+      el.style.fontSize = (Math.random() * 10 + 10) + 'px';
+      el.style.left = Math.random() * 96 + 'vw';
+      el.style.animationDuration = (Math.random() * 9 + 7) + 's';
+      el.style.animationDelay = (Math.random() * 6) + 's';
+      particleContainer.appendChild(el);
+    }
+
+    // Build 20 Golden Stars for 20th Birthday (Page 7)
+    const twentyWishes = [
+      "01 • Pure childlike smile forever",
+      "02 • Carefree happiness without stress",
+      "03 • Unlimited laughter with Akshara",
+      "04 • Golden heart that helps everyone",
+      "05 • Zero fake vibes, 100% real soul",
+      "06 • Success in every dream you chase",
+      "07 • Positive energy wherever you go",
+      "08 • Never-ending pranks & fun moments",
+      "09 • Best health & peaceful mind",
+      "10 • Surrounded by people who value you",
+      "11 • Confidence to conquer any challenge",
+      "12 • Sweet surprises in your 20s",
+      "13 • Unbreakable friendship bond",
+      "14 • Freedom to share anything openly",
+      "15 • Brightest days ahead of you",
+      "16 • Always protected & blessed",
+      "17 • Cute kolantha-thanam never fades",
+      "18 • Irreplaceable gem in our lives",
+      "19 • Dhoni's permanent support forever",
+      "20 • Happy 20th Birthday Pooja! 🎉👑"
+    ];
+
+    const starsGrid = document.getElementById('stars-grid');
+    for (let i = 0; i < 20; i++) {
+      const node = document.createElement('div');
+      node.className = 'star-node';
+      node.innerHTML = `<span class="s-icon">⭐</span><span class="s-num">${String(i + 1).padStart(2, '0')}</span>`;
+      node.onclick = function() {
+        if (!this.classList.contains('lit')) {
+          this.classList.add('lit');
+          litStarsCount++;
+          spawnBurst(this, '✨');
+        }
+        document.getElementById('star-message').innerHTML = `<strong>${twentyWishes[i]}</strong>`;
+        if (litStarsCount === 20) {
+          document.getElementById('star-message').innerHTML = `🎉 <strong>All 20 Stars Lit! Happy 20th Year Pooja!</strong> 🎉`;
+          markPageComplete(7);
+          fireConfetti();
+        } else {
+          document.getElementById('lock-hint').textContent = `Stars lit: ${litStarsCount} / 20 — Light all 20 stars!`;
+        }
+      };
+      starsGrid.appendChild(node);
+    }
+
+    window.addEventListener('load', () => {
+      music.play().then(() => {
+        isPlaying = true;
+        updateMusicUI();
+      }).catch(() => {});
+    });
+
+    function startExperience() {
+      if (!isPlaying) {
+        music.play().then(() => {
+          isPlaying = true;
+          updateMusicUI();
+        }).catch(() => {});
+      }
+      pageCompleted[1] = true;
+      document.getElementById('bottom-dock').style.display = 'flex';
+      fireConfetti();
+      changePage(1);
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+        isPlaying = false;
+      } else {
+        music.play();
+        isPlaying = true;
+      }
+      updateMusicUI();
+    }
+
+    function updateMusicUI() {
+      document.getElementById('music-icon').textContent = isPlaying ? '🔊' : '🔇';
+      document.getElementById('music-label').textContent = isPlaying ? 'Playing' : 'Play Music';
+    }
+
+    function markPageComplete(pageNum) {
+      pageCompleted[pageNum] = true;
+      if (currentPage === pageNum) {
+        document.getElementById('next-btn').disabled = false;
+        document.getElementById('lock-hint').textContent = "Completed! Tap Next →";
+        document.getElementById('lock-hint').style.color = "#ffffff";
+      }
+    }
+
+    function completeStep(pageNum, btnEl) {
+      btnEl.classList.add('completed');
+      btnEl.textContent = "Unlocked ✓";
+      spawnBurst(btnEl, '🤍');
+      markPageComplete(pageNum);
+    }
+
+    function changePage(step) {
+      if (step > 0 && !pageCompleted[currentPage]) return;
+
+      const next = currentPage + step;
+      if (next < 1 || next > totalPages) return;
+
+      document.getElementById(`page-${currentPage}`).classList.remove('active');
+      currentPage = next;
+      document.getElementById(`page-${currentPage}`).classList.add('active');
+
+      const dock = document.getElementById('bottom-dock');
+      if (currentPage === 1) {
+        dock.style.display = 'none';
+      } else {
+        dock.style.display = 'flex';
+      }
+
+      document.getElementById('prev-btn').disabled = (currentPage === 1);
+      const nextBtn = document.getElementById('next-btn');
+      const hintEl = document.getElementById('lock-hint');
+
+      if (currentPage === totalPages) {
+        nextBtn.style.display = 'none';
+        hintEl.textContent = lockMessages[12];
+        hintEl.style.color = "#ffd700";
+        fireConfetti();
+      } else {
+        nextBtn.style.display = 'block';
+        nextBtn.disabled = !pageCompleted[currentPage];
+        if (pageCompleted[currentPage]) {
+          hintEl.textContent = "Completed! Tap Next →";
+          hintEl.style.color = "#ffffff";
+        } else {
+          hintEl.textContent = lockMessages[currentPage];
+          hintEl.style.color = "#8a8a8a";
+        }
+      }
+    }
+
+    // Apply Full-Color Snap Filter Lens
+    function applySnapFilter(boxId, badgeId, decoId, filterClass, label, deco, btnEl, pageNum) {
+      const box = document.getElementById(boxId);
+      box.className = `snap-photo-box ${filterClass}`;
+      document.getElementById(badgeId).textContent = label;
+      document.getElementById(decoId).textContent = deco;
+
+      btnEl.parentElement.querySelectorAll('.lens-btn').forEach(b => b.classList.remove('active-lens'));
+      btnEl.classList.add('active-lens');
+
+      spawnBurst(btnEl, deco.slice(0, 2));
+      markPageComplete(pageNum);
+    }
+
+    // Switch Full-Color Cards on Page 6
+    const viewedCards = new Set([0]);
+    function switchFullColorCard(selectedIndex, btnEl) {
+      btnEl.parentElement.querySelectorAll('.lens-btn').forEach(b => b.classList.remove('active-lens'));
+      btnEl.classList.add('active-lens');
+
+      const order = [
+        [0, 1, 2],
+        [2, 0, 1],
+        [1, 2, 0]
+      ][selectedIndex];
+
+      for (let i = 0; i < 3; i++) {
+        document.getElementById(`dcard-${i}`).className = `deck-card pos-${order[i]} ` +
+          (i === 0 ? 'filter-original' : i === 1 ? 'filter-warm' : 'filter-vivid');
+      }
+
+      viewedCards.add(selectedIndex);
+      spawnBurst(btnEl, '✨');
+      if (viewedCards.size >= 3) {
+        markPageComplete(6);
+      } else {
+        document.getElementById('lock-hint').textContent = `Viewed ${viewedCards.size} / 3 Snaps — Tap all 3 pills!`;
+      }
+    }
+
+    function spawnBurst(targetEl, emoji) {
+      const rect = targetEl.getBoundingClientRect();
+      for (let i = 0; i < 4; i++) {
+        const el = document.createElement('div');
+        el.className = 'floating-emoji';
+        el.textContent = emoji;
+        el.style.left = (rect.left + rect.width / 2 + (Math.random() * 50 - 25)) + 'px';
+        el.style.top = rect.top + 'px';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1300);
+      }
+    }
+
+    // Interactive Candle Blow & Cake Cut
+    function handleCakeAction() {
+      const flame = document.getElementById('candle-flame');
+      const cakeBox = document.getElementById('cake-box');
+      const status = document.getElementById('cake-status');
+      const subtext = document.getElementById('cake-subtext');
+
+      if (cakeStep === 0) {
+        flame.classList.add('out');
+        status.textContent = "Woohoo! Wish Made! ✨";
+        subtext.textContent = "Step 2: Now tap the cake to cut it!";
+        document.getElementById('lock-hint').textContent = "Now tap the cake to cut it! 🎂";
+        cakeStep = 1;
+      } else if (cakeStep === 1) {
+        cakeBox.classList.add('cake-cut');
+        status.textContent = "Happy 20th Birthday Pooja! 🎂🎉";
+        subtext.textContent = "Cake cut! Tap Next to collect your official certificates!";
+        fireConfetti();
+        markPageComplete(9);
+        cakeStep = 2;
+      }
+    }
+
+    // Direct HD PNG Certificate Downloader
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      let currentY = y;
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && n > 0) {
+          ctx.fillText(line.trim(), x, currentY);
+          line = words[n] + ' ';
+          currentY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line.trim(), x, currentY);
+    }
+
+    function downloadCertificate(type) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200;
+      canvas.height = 850;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#fafafa';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = '#111111';
+      ctx.lineWidth = 18;
+      ctx.strokeRect(30, 30, canvas.width - 60, canvas.height - 60);
+
+      ctx.lineWidth = 4;
+      ctx.strokeRect(54, 54, canvas.width - 108, canvas.height - 108);
+
+      ctx.textAlign = 'center';
+
+      let subTitle = '';
+      let mainHeader = '';
+      let introLine = '';
+      let showBigName = true;
+      let bodyText = '';
+      let leftSigText = '';
+      let leftSubLabel = '';
+      let sealLines = [];
+      let rightSigText = 'Dhoni';
+      let rightSubLabel = 'SIGNED BY DHONI';
+      let fileName = 'Pooja_Certificate.png';
+
+      if (type === 1) {
+        subTitle = 'OFFICIAL ROYAL PROCLAMATION';
+        mainHeader = 'CERTIFICATE OF 20TH BIRTHDAY EXCELLENCE';
+        introLine = 'Proudly presented to';
+        bodyText = 'In recognition of turning 20 and spreading pure childlike joy, unfiltered happiness, and golden-hearted kindness. Awarded for being the sweetest, most carefree soul who makes every moment brighter.';
+        leftSigText = 'Dec 12, 2026';
+        leftSubLabel = 'DATE OF ISSUE';
+        sealLines = ['OFFICIAL', '20TH VIP', 'SEAL'];
+        fileName = 'Pooja_Birthday_Certificate.png';
+        markPageComplete(10);
+      } else if (type === 2) {
+        subTitle = 'DEPARTMENT OF MISCHIEF & CHAOS';
+        mainHeader = 'CERTIFIED PRANK MASTER LICENSE';
+        introLine = 'Jointly awarded to';
+        bodyText = 'For successfully teaming up with Akshara as an unstoppable Partner-in-Crime! Recognized for world-class prank execution, innocent face acting after creating chaos, and 100% carefree kolantha-thanam behavior.';
+        leftSigText = 'Akshara';
+        leftSubLabel = 'PARTNER IN CRIME';
+        sealLines = ['PRANK', 'SQUAD', 'APPROVED'];
+        rightSubLabel = 'WITNESSED BY DHONI';
+        fileName = 'Pooja_Akshara_Prank_License.png';
+        markPageComplete(11);
+      } else {
+        subTitle = 'NON-NEGOTIABLE LEGAL BOND';
+        mainHeader = 'LIFETIME FRIENDSHIP GUARANTEE AGREEMENT';
+        showBigName = false;
+        bodyText = "I, Pooja, hereby agree to remain Dhoni's best friend for a LIFETIME (No Expiry Date, No Cancellation, No Replacement). Under this bond, Pooja must share everything without hesitation, stay forever jolly like a kid, and accept Dhoni's unlimited support in every situation!";
+        leftSigText = 'Pooja';
+        leftSubLabel = 'SIGNED BY POOJA';
+        sealLines = ['100%', 'LIFETIME', 'LOCKED'];
+        fileName = 'Pooja_Dhoni_Lifetime_Agreement.png';
+      }
+
+      ctx.fillStyle = '#555555';
+      ctx.font = 'bold 20px "Space Mono", monospace';
+      ctx.fillText(subTitle, 600, 125);
+
+      ctx.fillStyle = '#0d0d0d';
+      ctx.font = 'bold 36px "Cinzel", serif';
+      ctx.fillText(mainHeader, 600, 185);
+
+      ctx.strokeStyle = '#111111';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(150, 212);
+      ctx.lineTo(1050, 212);
+      ctx.stroke();
+
+      if (showBigName) {
+        ctx.fillStyle = '#444444';
+        ctx.font = '24px "Poppins", sans-serif';
+        ctx.fillText(introLine, 600, 265);
+
+        ctx.fillStyle = '#000000';
+        ctx.font = '96px "Great Vibes", cursive';
+        ctx.fillText('Pooja', 600, 355);
+
+        ctx.strokeStyle = '#888888';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(410, 372);
+        ctx.lineTo(790, 372);
+        ctx.stroke();
+
+        ctx.fillStyle = '#222222';
+        ctx.font = '26px "Poppins", sans-serif';
+        wrapCanvasText(ctx, bodyText, 600, 435, 920, 40);
+      } else {
+        ctx.fillStyle = '#1a1a1a';
+        ctx.font = '28px "Poppins", sans-serif';
+        wrapCanvasText(ctx, bodyText, 600, 300, 920, 44);
+      }
+
+      ctx.setLineDash([8, 6]);
+      ctx.strokeStyle = '#999999';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(140, 620);
+      ctx.lineTo(1060, 620);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#000000';
+      if (type === 1) {
+        ctx.font = 'bold 28px "Poppins", sans-serif';
+      } else {
+        ctx.font = '56px "Great Vibes", cursive';
+      }
+      ctx.fillText(leftSigText, 270, 705);
+      ctx.fillStyle = '#555555';
+      ctx.font = 'bold 17px "Space Mono", monospace';
+      ctx.fillText(leftSubLabel, 270, 742);
+
+      ctx.save();
+      ctx.translate(600, 700);
+      ctx.rotate(-0.2);
+      ctx.fillStyle = '#eeeeee';
+      ctx.beginPath();
+      ctx.arc(0, 0, 58, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.setLineDash([6, 4]);
+      ctx.strokeStyle = '#111111';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#111111';
+      ctx.font = 'bold 15px "Cinzel", serif';
+      ctx.fillText(sealLines[0], 0, -14);
+      ctx.fillText(sealLines[1], 0, 6);
+      ctx.fillText(sealLines[2], 0, 26);
+      ctx.restore();
+
+      ctx.fillStyle = '#000000';
+      ctx.font = '60px "Great Vibes", cursive';
+      ctx.fillText(rightSigText, 930, 705);
+      ctx.fillStyle = '#555555';
+      ctx.font = 'bold 17px "Space Mono", monospace';
+      ctx.fillText(rightSubLabel, 930, 742);
+
+      const link = document.createElement('a');
+      link.download = fileName;
+      link.href = canvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      fireConfetti();
+    }
+
+    // Monochrome + Gold Confetti
+    function fireConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const pieces = [];
+      const colors = ['#ffffff', '#d4d4d4', '#888888', '#ffd700'];
+
+      for (let i = 0; i < 85; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          w: Math.random() * 8 + 4,
+          h: Math.random() * 5 + 3,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: Math.random() * 3 + 2,
+          vx: Math.random() * 2 - 1,
+          rot: Math.random() * 360
+        });
+      }
+
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += 4;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 130) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      animate();
+    }
+
+    // Mobile Touch Swipe (Respects Gated Page Lock)
+    let touchStartX = 0;
+    const swipeArea = document.getElementById('swipe-area');
+    swipeArea.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    swipeArea.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 55) {
+        if (diff > 0 && pageCompleted[currentPage]) changePage(1);
+        else if (diff < 0 && currentPage > 1) changePage(-1);
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
